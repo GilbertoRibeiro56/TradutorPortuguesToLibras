@@ -288,3 +288,42 @@ body {
 .motion-tap {
   animation: handTap 420ms ease-in-out infinite;
 }
+
+.empty-box {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: rgba(110, 118, 129, 0.14);
+  border: 1px solid #30363d;
+  color: #c9d1d9;
+  font-size: 0.9rem;
+}
+
+.controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.speed-group {
+  display: inline-flex;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0d1117;
+}
+
+.speed-btn {
+  padding: 0.4rem 0.6rem;
+  border: none;
+  background: transparent;
+  color: #8b949e;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.speed-btn.active {
+  background: #1f6feb33;
+  color: #58a6ff;
+}

@@ -4,32 +4,41 @@ import { translateTextToLibras } from "./services/translatorApi";
 import type { SignToken } from "./types/sign";
 import "./App.css";
 
+const SPEEDS = [0.75, 1, 1.25] as const;
+type PlaybackSpeed = (typeof SPEEDS)[number];
+
 export function App() {
   const [text, setText] = useState("");
   const [tokens, setTokens] = useState<SignToken[]>([]);
   const [normalizedText, setNormalizedText] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [hasSearched, setHasSearched] = useState(false);
 
   useEffect(() => {
-    if (!isPlaying || tokens.length === 0) {
+    if (!isPlaying || isPaused || tokens.length === 0) {
       return;
     }
 
     if (currentIndex >= tokens.length) {
       setIsPlaying(false);
+      setIsPaused(false);
       return;
     }
 
     const activeToken = tokens[currentIndex];
+    const adjustedDuration = Math.max(180, Math.round(activeToken.duration_ms / speed));
+
     const timer = window.setTimeout(() => {
       setCurrentIndex((prev) => prev + 1);
-    }, activeToken.duration_ms);
+    }, adjustedDuration);
 
     return () => window.clearTimeout(timer);
-  }, [isPlaying, currentIndex, tokens]);
+  }, [isPlaying, isPaused, currentIndex, tokens, speed]);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -40,7 +49,9 @@ export function App() {
 
     setIsLoading(true);
     setError(null);
+    setHasSearched(true);
     setIsPlaying(false);
+    setIsPaused(false);
 
     try {
       const data = await translateTextToLibras(trimmed);
@@ -56,9 +67,18 @@ export function App() {
           ? err.message
           : "Não foi possível conectar ao backend.";
       setError(message);
+      setTokens([]);
+      setNormalizedText("");
     } finally {
       setIsLoading(false);
     }
+  }
+
+  function handleTogglePause() {
+    if (!isPlaying) {
+      return;
+    }
+    setIsPaused((prev) => !prev);
   }
 
   function handleReplay() {
@@ -66,17 +86,24 @@ export function App() {
       return;
     }
     setCurrentIndex(0);
+    setIsPaused(false);
     setIsPlaying(true);
   }
 
   const currentToken =
     isPlaying && currentIndex < tokens.length ? tokens[currentIndex] : null;
 
+  const statusLabel = isPlaying
+    ? isPaused
+      ? "Pausado"
+      : `Reproduzindo (${speed}x)`
+    : "Pronto";
+
   return (
     <main className="app-container">
       <header className="app-header">
         <h1>Português → Libras</h1>
-        <p>MVP inicial: sinais cadastrados e datilologia automática</p>
+        <p>MVP inicial: sinais cadastrados e datilologia automática (A–Z)</p>
       </header>
 
       <form className="translator-form" onSubmit={handleSubmit}>
@@ -88,7 +115,7 @@ export function App() {
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Ex.: Oi, tudo bem? Casa"
+          placeholder="Ex.: Bom dia, tudo bem? Casa"
           maxLength={300}
           disabled={isLoading}
         />
@@ -99,11 +126,17 @@ export function App() {
 
       {error && <div className="error-box">{error}</div>}
 
+      {!error && hasSearched && !isLoading && tokens.length === 0 && (
+        <div className="empty-box">
+          Nenhum sinal ou letra reconhecida para esse texto. Tente digitar letras ou palavras em português.
+        </div>
+      )}
+
       <HandStage
         currentToken={currentToken}
         currentIndex={currentIndex}
         totalTokens={tokens.length}
-        isPlaying={isPlaying}
+        statusLabel={statusLabel}
       />
 
       {tokens.length > 0 && (
@@ -118,14 +151,40 @@ export function App() {
                 </span>
               )}
             </div>
-            <button
-              type="button"
-              className="secondary-btn"
-              onClick={handleReplay}
-              disabled={isPlaying}
-            >
-              Repetir
-            </button>
+
+            <div className="controls-group">
+              <div className="speed-group" role="group" aria-label="Velocidade">
+                {SPEEDS.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={`speed-btn ${speed === option ? "active" : ""}`}
+                    onClick={() => setSpeed(option)}
+                  >
+                    {option}x
+                  </button>
+                ))}
+              </div>
+
+              {isPlaying && (
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={handleTogglePause}
+                >
+                  {isPaused ? "Retomar" : "Pausar"}
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={handleReplay}
+                disabled={isPlaying && !isPaused}
+              >
+                Repetir
+              </button>
+            </div>
           </div>
 
           <div className="tokens-list">

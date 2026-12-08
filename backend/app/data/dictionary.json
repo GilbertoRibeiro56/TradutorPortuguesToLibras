@@ -7,9 +7,33 @@
     "sign": "TUDO_BEM",
     "duration_ms": 1200
   },
+  "bom dia": {
+    "sign": "BOM_DIA",
+    "duration_ms": 1150
+  },
+  "boa noite": {
+    "sign": "BOA_NOITE",
+    "duration_ms": 1150
+  },
   "obrigado": {
     "sign": "OBRIGADO",
     "duration_ms": 1000
+  },
+  "por favor": {
+    "sign": "POR_FAVOR",
+    "duration_ms": 1100
+  },
+  "sim": {
+    "sign": "SIM",
+    "duration_ms": 750
+  },
+  "nao": {
+    "sign": "NAO",
+    "duration_ms": 750
+  },
+  "ajuda": {
+    "sign": "AJUDA",
+    "duration_ms": 950
   },
   "casa": {
     "sign": "CASA",

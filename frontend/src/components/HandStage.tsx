@@ -6,14 +6,14 @@ interface HandStageProps {
   currentToken: SignToken | null;
   currentIndex: number;
   totalTokens: number;
-  isPlaying: boolean;
+  statusLabel: string;
 }
 
 export function HandStage({
   currentToken,
   currentIndex,
   totalTokens,
-  isPlaying,
+  statusLabel,
 }: HandStageProps) {
   const { pose, isExact } = resolveHandPose(
     currentToken ? currentToken.value : null
@@ -59,9 +59,7 @@ export function HandStage({
       </div>
 
       <div className="stage-footer">
-        <span>
-          Status: {isPlaying ? "Reproduzindo sequência..." : "Pronto"}
-        </span>
+        <span>Status: {statusLabel}</span>
       </div>
     </section>
   );
