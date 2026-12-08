@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tradutor Libras</string>
+    <string name="title_activity_main">Tradutor Libras</string>
+    <string name="package_name">com.gilberto.tradutorlibras</string>
+    <string name="custom_url_scheme">com.gilberto.tradutorlibras</string>
+</resources>
