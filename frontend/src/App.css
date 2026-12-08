@@ -199,3 +199,92 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
+
+.svg-stage-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hand-svg {
+  overflow: visible;
+}
+
+.hand-wrist-group,
+.hand-finger-group,
+.hand-finger-group rect {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    y 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hand-skin {
+  fill: #f1c29b;
+  stroke: #b9825a;
+  stroke-width: 2.2;
+}
+
+.hand-skin-thumb {
+  fill: #eab68c;
+  stroke: #b9825a;
+  stroke-width: 2.2;
+}
+
+.hand-skin-shadow {
+  fill: #dfa67a;
+  stroke: #b9825a;
+  stroke-width: 2;
+}
+
+.hand-crease {
+  stroke: rgba(138, 86, 52, 0.45);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.pose-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pose-title {
+  font-size: 1.35rem;
+  color: #f0f6fc;
+}
+
+.pose-warning {
+  font-size: 0.78rem;
+  color: #d29922;
+}
+
+@keyframes handWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+@keyframes handNod {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes handTap {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.95) translateY(-4px); }
+}
+
+.motion-wave {
+  animation: handWave 450ms ease-in-out infinite;
+  transform-origin: 110px 190px;
+}
+
+.motion-nod {
+  animation: handNod 450ms ease-in-out infinite;
+}
+
+.motion-tap {
+  animation: handTap 420ms ease-in-out infinite;
+}

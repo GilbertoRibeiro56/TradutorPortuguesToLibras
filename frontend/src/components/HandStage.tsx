@@ -1,4 +1,6 @@
+import { resolveHandPose } from "../data/handPoses";
 import type { SignToken } from "../types/sign";
+import { HandSvg } from "./HandSvg";
 
 interface HandStageProps {
   currentToken: SignToken | null;
@@ -13,6 +15,10 @@ export function HandStage({
   totalTokens,
   isPlaying,
 }: HandStageProps) {
+  const { pose, isExact } = resolveHandPose(
+    currentToken ? currentToken.value : null
+  );
+
   return (
     <section className="hand-stage" aria-label="Palco de animação da mão">
       <div className="stage-header">
@@ -31,16 +37,24 @@ export function HandStage({
       </div>
 
       <div className="stage-viewport">
-        {/* Futuro ponto de montagem: Canvas 3D (Three.js) ou Mão 2D (SVG) */}
-        <div className="placeholder-hand">
-          <div className="placeholder-value">
-            {currentToken ? currentToken.value : "—"}
+        <div className="svg-stage-content">
+          <HandSvg pose={pose} />
+
+          <div className="pose-caption">
+            <strong className="pose-title">
+              {currentToken ? currentToken.value : "Mão em repouso"}
+            </strong>
+            <p className="placeholder-meta">
+              {currentToken
+                ? `${pose.label} • origem: "${currentToken.source_word}"`
+                : "Digite uma palavra ou frase para iniciar a animação"}
+            </p>
+            {currentToken && !isExact && (
+              <span className="pose-warning">
+                Pose específica ainda não cadastrada em handPoses.ts
+              </span>
+            )}
           </div>
-          <p className="placeholder-meta">
-            {currentToken
-              ? `Palavra origem: "${currentToken.source_word}" (${currentToken.duration_ms}ms)`
-              : "Digite uma palavra ou frase para iniciar a sequência"}
-          </p>
         </div>
       </div>
 
