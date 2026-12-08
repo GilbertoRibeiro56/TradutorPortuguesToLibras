@@ -3,12 +3,20 @@
     "sign": "OI",
     "duration_ms": 900
   },
+  "ola": {
+    "sign": "OLA",
+    "duration_ms": 900
+  },
   "tudo bem": {
     "sign": "TUDO_BEM",
     "duration_ms": 1200
   },
   "bom dia": {
     "sign": "BOM_DIA",
+    "duration_ms": 1150
+  },
+  "boa tarde": {
+    "sign": "BOA_TARDE",
     "duration_ms": 1150
   },
   "boa noite": {
@@ -22,6 +30,10 @@
   "por favor": {
     "sign": "POR_FAVOR",
     "duration_ms": 1100
+  },
+  "desculpa": {
+    "sign": "DESCULPA",
+    "duration_ms": 1000
   },
   "sim": {
     "sign": "SIM",
@@ -38,5 +50,25 @@
   "casa": {
     "sign": "CASA",
     "duration_ms": 950
+  },
+  "tchau": {
+    "sign": "TCHAU",
+    "duration_ms": 900
+  },
+  "quero": {
+    "sign": "QUERO",
+    "duration_ms": 950
+  },
+  "preciso": {
+    "sign": "PRECISO",
+    "duration_ms": 950
+  },
+  "entendi": {
+    "sign": "ENTENDI",
+    "duration_ms": 900
+  },
+  "nao entendi": {
+    "sign": "NAO_ENTENDI",
+    "duration_ms": 1200
   }
 }
