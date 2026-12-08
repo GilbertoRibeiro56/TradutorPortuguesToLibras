@@ -1,0 +1,18 @@
+{
+  "oi": {
+    "sign": "OI",
+    "duration_ms": 900
+  },
+  "tudo bem": {
+    "sign": "TUDO_BEM",
+    "duration_ms": 1200
+  },
+  "obrigado": {
+    "sign": "OBRIGADO",
+    "duration_ms": 1000
+  },
+  "casa": {
+    "sign": "CASA",
+    "duration_ms": 950
+  }
+}
