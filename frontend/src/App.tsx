@@ -4,7 +4,7 @@ import { translateTextToLibras } from "./services/translatorApi";
 import type { SignToken } from "./types/sign";
 import "./App.css";
 
-const SPEEDS = [0.75, 1, 1.25] as const;
+const SPEEDS = [0.25, 0.5, 1, 1.5, 2] as const;
 type PlaybackSpeed = (typeof SPEEDS)[number];
 
 export function App() {
@@ -31,7 +31,10 @@ export function App() {
     }
 
     const activeToken = tokens[currentIndex];
-    const adjustedDuration = Math.max(180, Math.round(activeToken.duration_ms / speed));
+    const adjustedDuration = Math.max(
+      180,
+      Math.round(activeToken.duration_ms / speed)
+    );
 
     const timer = window.setTimeout(() => {
       setCurrentIndex((prev) => prev + 1);
@@ -128,7 +131,8 @@ export function App() {
 
       {!error && hasSearched && !isLoading && tokens.length === 0 && (
         <div className="empty-box">
-          Nenhum sinal ou letra reconhecida para esse texto. Tente digitar letras ou palavras em português.
+          Nenhum sinal ou letra reconhecida para esse texto. Tente digitar
+          letras ou palavras em português.
         </div>
       )}
 
